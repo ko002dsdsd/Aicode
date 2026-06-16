@@ -1,0 +1,41 @@
+﻿.info-panel {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.info-panel__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.info-panel__label {
+  font-size: 0.75rem;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.info-panel__value {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #eee;
+}
+
+.info-panel__value--score {
+  color: #ffd700;
+}
+
+.info-panel__value--combo {
+  color: #ff6b6b;
+  animation: comboPop 0.3s ease-out;
+}
+
+@keyframes comboPop {
+  0% { transform: scale(1.4); }
+  100% { transform: scale(1); }
+}

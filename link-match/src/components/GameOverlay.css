@@ -1,0 +1,119 @@
+﻿.game-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: overlayFadeIn 0.3s ease-out;
+}
+
+@keyframes overlayFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.game-overlay__card {
+  background: linear-gradient(135deg, #1a1a3e, #16213e);
+  border: 2px solid #3a3a6e;
+  border-radius: 16px;
+  padding: 40px 48px;
+  text-align: center;
+  min-width: 320px;
+  box-shadow: 0 0 60px rgba(106, 106, 255, 0.2);
+  animation: cardSlideUp 0.4s ease-out;
+}
+
+@keyframes cardSlideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.game-overlay__icon {
+  font-size: 3rem;
+  margin-bottom: 12px;
+}
+
+.game-overlay__title {
+  font-size: 1.8rem;
+  color: #eee;
+  margin: 0 0 4px;
+}
+
+.game-overlay__level {
+  color: #888;
+  margin: 0 0 16px;
+}
+
+.game-overlay__stars {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  letter-spacing: 4px;
+}
+
+.game-overlay__stats {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-bottom: 28px;
+}
+
+.game-overlay__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.game-overlay__stat span {
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.game-overlay__stat strong {
+  font-size: 1.3rem;
+  color: #ffd700;
+}
+
+.game-overlay__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.overlay-btn {
+  width: 200px;
+  padding: 12px 0;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.overlay-btn:hover {
+  transform: translateY(-2px);
+}
+
+.overlay-btn--next {
+  background: linear-gradient(135deg, #e94560, #c23152);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(233, 69, 96, 0.4);
+}
+
+.overlay-btn--replay {
+  background: #2a2a5e;
+  color: #ccc;
+  border: 1px solid #3a3a6e;
+}
+
+.overlay-btn--menu {
+  background: transparent;
+  color: #888;
+  border: 1px solid #3a3a6e;
+}
+
+.overlay-btn--next:hover { box-shadow: 0 6px 20px rgba(233, 69, 96, 0.6); }
+.overlay-btn--replay:hover { border-color: #6a6aff; }
+.overlay-btn--menu:hover { border-color: #666; color: #aaa; }
