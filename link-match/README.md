@@ -1,73 +1,78 @@
-# React + TypeScript + Vite
+﻿# 🀄 连连看
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+一款基于 **React + TypeScript + Vite** 构建的连连看小游戏，使用水果蔬菜 Emoji 作为图标，支持关卡递进、道具系统和星级评价。
 
-Currently, two official plugins are available:
+## 🎮 玩法
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- 点击两张**相同**的图标，如果它们之间最多经过 **2 个拐角**即可连通，则配对消除
+- 连线路径不能穿过其他图标，但可以绕过边界外侧
+- 消除所有图标即可过关，用时越短星级越高
+- 连续消除可获得 **Combo** 加分
 
-## React Compiler
+## ✨ 特性
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **5 个关卡** — 难度递增，网格从 6×8 到 10×12，图标种类从 8 到 24
+- **星级评价** — 根据通关时间评定 1~3 星，收集星星解锁后续关卡
+- **三种道具**：
+  - 💡 提示 — 高亮一对可消除的图标
+  - 🔀 洗牌 — 重新排列剩余图标
+  - 💣 炸弹 — 直接消除一对
+- **自动洗牌** — 无可消除配对时自动触发
+- **连线动画** — 消除时绘制折线连接路径
+- **关卡选择** — 大厅界面选择已解锁关卡
 
-## Expanding the ESLint configuration
+## 🚀 快速开始
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+```bash
+# 安装依赖
+npm install
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+# 启动开发服务器
+npm run dev
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+# 构建生产版本
+npm run build
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# 预览构建结果
+npm run preview
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🛠 技术栈
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| 技术 | 说明 |
+|------|------|
+| React 19 | UI 框架 |
+| TypeScript | 类型安全 |
+| Vite | 构建工具 |
+| CSS Modules | 样式方案 |
+| useReducer | 状态管理 |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 📁 项目结构
+
 ```
+src/
+├── App.tsx                  # 主组件
+├── App.css                  # 全局样式
+├── types.ts                 # 类型定义 & 关卡配置
+├── gameLogic.ts             # 核心算法（寻路、网格生成）
+├── useGameReducer.ts        # 状态管理（useReducer）
+└── components/
+    ├── GameHub.tsx/css       # 关卡选择大厅
+    ├── GameBoard.tsx/css     # 游戏棋盘
+    ├── Tile.tsx/css          # 单个图标块
+    ├── ConnectionLine.tsx/css # 连线动画
+    ├── InfoPanel.tsx/css     # 信息面板（分数、计时）
+    ├── ControlPanel.tsx/css  # 控制面板（道具、返回）
+    ├── GameOverlay.tsx/css   # 弹窗覆盖层（通关/失败）
+    └── StartScreen.tsx/css   # 开始界面
+```
+
+## 📝 关卡配置
+
+| 关卡 | 网格 | 图标数 | 3 星时限 | 2 星时限 |
+|------|------|--------|----------|----------|
+| 1 | 6×8 | 8 | 30s | 60s |
+| 2 | 8×8 | 12 | 45s | 90s |
+| 3 | 8×10 | 16 | 60s | 120s |
+| 4 | 10×10 | 20 | 80s | 150s |
+| 5 | 10×12 | 24 | 100s | 180s |
